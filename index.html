@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Passaporte Italiano - Aula 42</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fcfcfc;
+      color: #333;
+      line-height: 1.7;
+      padding: 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Lora', serif;
+    }
+    h1 {
+      text-align: center;
+      font-size: 2.5em;
+      margin-bottom: 30px;
+      padding: 15px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #008C45 0%, #F4F5F0 50%, #CD212A 100%);
+      color: #333;
+      border: 1px solid #ddd;
+    }
+    h2 {
+      color: #005a2c; /* Verde escuro */
+      border-bottom: 2px solid #CD212A; /* Vermelho */
+      padding-bottom: 5px;
+      margin-top: 40px;
+    }
+    h3 {
+      color: #b21b22; /* Vermelho escuro */
+    }
+    code {
+      background: #eef8f2;
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-size: 0.95em;
+      border: 1px solid #d0e8d9;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 25px 0;
+      font-size: 1em;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background-color: #008C45; /* Verde */
+      color: white;
+      font-weight: 600;
+    }
+    tr:nth-child(even) {
+      background-color: #f8f8f8;
+    }
+    /* Estilo atualizado para o botão de áudio */
+    .audio-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.3em;
+      color: #CD212A;
+      transition: transform 0.2s;
+      padding: 0;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+    .audio-btn:hover {
+        transform: scale(1.2);
+    }
+    .nota-gramatical, .nota-dica, .bloco-cultural {
+      background: #fdfbeA;
+      border-left: 5px solid #008C45; /* Verde */
+      padding: 15px 20px;
+      margin: 25px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .nota-dica { border-left-color: #CD212A; background: #fff0f1; }
+    .bloco-cultural { border-left-color: #005a2c; background: #eef8f2; }
+    .secao-exercicios {
+      background-color: #f4f9ff;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 25px 0;
+      border: 1px solid #d1e3ff;
+    }
+    .exercise-list li { margin-bottom: 15px; }
+    .pronuncia-guia {
+        font-style: italic;
+        color: #555;
+    }
+    .ipa {
+        font-family: 'Courier New', Courier, monospace;
+        color: #444;
+    }
+    .gabarito-section {
+        background-color: #fff8e1;
+        border: 1px solid #ffecb3;
+        padding: 20px;
+        margin-top: 40px;
+        border-radius: 8px;
+    }
+  </style>
+  <script>
+    function playAudio(text) {
+      if ('speechSynthesis' in window) {
+        // Cancela qualquer áudio anterior
+        window.speechSynthesis.cancel();
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'it-IT'; // Define o idioma para Italiano
+        utterance.rate = 0.9; // Velocidade um pouco mais natural (opcional)
+
+        // Tenta encontrar uma voz italiana específica (opcional, mas melhora a qualidade se disponível)
+        const voices = window.speechSynthesis.getVoices();
+        const italianVoice = voices.find(voice => voice.lang.includes('it'));
+        if (italianVoice) {
+            utterance.voice = italianVoice;
+        }
+
+        window.speechSynthesis.speak(utterance);
+      } else {
+        alert("Desculpe, seu navegador não suporta a reprodução automática de áudio.");
+      }
+    }
+    
+    // Carrega as vozes assim que estiverem disponíveis (correção para alguns navegadores)
+    window.speechSynthesis.onvoiceschanged = function() {
+        window.speechSynthesis.getVoices();
+    };
+  </script>
+</head>
+<body>
+
+<h1>📘 Aula 42: "Se Eu Fosse Você..." 🇮🇹<br>(Se fossi in te...)</h1>
+
+<!-- Introdução -->
+<h2>1. Introdução</h2>
+<p><em>Ciao!</em> Bem-vindo(a) à aula 42. Nesta lição, vamos explorar uma das estruturas mais sofisticadas e expressivas do italiano: o <strong>Periodo Ipotetico dell'Irrealtà</strong>. É a ferramenta que usamos para falar de sonhos, arrependimentos e situações imaginárias — as hipóteses impossíveis ou improváveis. Vamos aprender a construir frases como "Se eu ganhasse na loteria, eu viajaria pelo mundo" (Tipo 2) e "Se eu tivesse estudado mais, eu teria passado no exame" (Tipo 3). Dominar estas estruturas é essencial para expressar pensamentos complexos e demonstrar um nível de fluência C1. <em>Se fossi in te, presterei molta attenzione!</em> (Se eu fosse você, prestaria muita atenção!)</p>
+
+<!-- Vocabulário -->
+<h2>2. Vocabulário-chave: Sonhos e Hipóteses</h2>
+<table>
+  <tr>
+    <th>Italiano + Áudio</th>
+    <th>Tradução / Pronúncia</th>
+    <th>Italiano + Áudio</th>
+    <th>Tradução / Pronúncia</th>
+  </tr>
+  <tr>
+    <td><strong>Il sogno</strong> <button class="audio-btn" onclick="playAudio('Il sogno')">🔊</button></td>
+    <td>O sonho<br><span class="ipa">/il ˈsoɲ.ɲo/</span><br><span class="pronuncia-guia">(Il SÔ-nho)</span></td>
+    <td><strong>L'occasione persa</strong> <button class="audio-btn" onclick="playAudio('L\'occasione persa')">🔊</button></td>
+    <td>A oportunidade perdida<br><span class="ipa">/lok.kaˈzjo.ne ˈpɛr.sa/</span><br><span class="pronuncia-guia">(Lok-ka-ZIÔ-ne PÉR-sa)</span></td>
+  </tr>
+  <tr>
+    <td><strong>Il desiderio</strong> <button class="audio-btn" onclick="playAudio('Il desiderio')">🔊</button></td>
+    <td>O desejo<br><span class="ipa">/il de.ziˈdɛ.rjo/</span><br><span class="pronuncia-guia">(Il de-zi-DÉ-rio)</span></td>
+    <td><strong>Il rimpianto</strong> <button class="audio-btn" onclick="playAudio('Il rimpianto')">🔊</button></td>
+    <td>O arrependimento<br><span class="ipa">/il rimˈpjan.to/</span><br><span class="pronuncia-guia">(Il rim-PIÁN-to)</span></td>
+  </tr>
+  <tr>
+    <td><strong>L'immaginazione</strong> <button class="audio-btn" onclick="playAudio('L\'immaginazione')">🔊</button></td>
+    <td>A imaginação<br><span class="ipa">/lim.ma.dʒi.natˈtsjo.ne/</span><br><span class="pronuncia-guia">(Lim-ma-dji-na-TSIÔ-ne)</span></td>
+    <td><strong>Il rimorso</strong> <button class="audio-btn" onclick="playAudio('Il rimorso')">🔊</button></td>
+    <td>O remorso<br><span class="ipa">/il riˈmor.so/</span><br><span class="pronuncia-guia">(Il ri-MÓR-so)</span></td>
+  </tr>
+    <tr>
+    <td><strong>La condizione</strong> <button class="audio-btn" onclick="playAudio('La condizione')">🔊</button></td>
+    <td>A condição<br><span class="ipa">/la kon.ditˈtsjo.ne/</span><br><span class="pronuncia-guia">(La con-di-TSIÔ-ne)</span></td>
+    <td><strong>Impossibile</strong> <button class="audio-btn" onclick="playAudio('Impossibile')">🔊</button></td>
+    <td>Impossível<br><span class="ipa">/im.posˈsi.bi.le/</span><br><span class="pronuncia-guia">(Im-pos-SÍ-bi-le)</span></td>
+  </tr>
+  <tr>
+    <td><strong>L'ipotesi</strong> <button class="audio-btn" onclick="playAudio('L\'ipotesi')">🔊</button></td>
+    <td>A hipótese<br><span class="ipa">/liˈpɔ.te.zi/</span><br><span class="pronuncia-guia">(Li-PÓ-te-zi)</span></td>
+    <td><strong>Improbabile</strong> <button class="audio-btn" onclick="playAudio('Improbabile')">🔊</button></td>
+    <td>Improvável<br><span class="ipa">/im.proˈba.bi.le/</span><br><span class="pronuncia-guia">(Im-pro-BÁ-bi-le)</span></td>
+  </tr>
+   <tr>
+    <td><strong>Se potessi...</strong> <button class="audio-btn" onclick="playAudio('Se potessi')">🔊</button></td>
+    <td>Se eu pudesse...<br><span class="ipa">/se poˈtes.si/</span><br><span class="pronuncia-guia">(Se po-TÉS-si)</span></td>
+    <td><strong>Fortunato/a</strong> <button class="audio-btn" onclick="playAudio('Fortunato')">🔊</button></td>
+    <td>Sortudo/a<br><span class="ipa">/for.tuˈna.to/</span><br><span class="pronuncia-guia">(For-tu-NÁ-to)</span></td>
+  </tr>
+   <tr>
+    <td><strong>Se avessi...</strong> <button class="audio-btn" onclick="playAudio('Se avessi')">🔊</button></td>
+    <td>Se eu tivesse...<br><span class="ipa">/se aˈves.si/</span><br><span class="pronuncia-guia">(Se a-VÉS-si)</span></td>
+    <td><strong>Sfortunato/a</strong> <button class="audio-btn" onclick="playAudio('Sfortunato')">🔊</button></td>
+    <td>Azarado/a<br><span class="ipa">/sfor.tuˈna.to/</span><br><span class="pronuncia-guia">(Sfor-tu-NÁ-to)</span></td>
+  </tr>
+   <tr>
+    <td><strong>Se fossi...</strong> <button class="audio-btn" onclick="playAudio('Se fossi')">🔊</button></td>
+    <td>Se eu fosse/estivesse...<br><span class="ipa">/se ˈfos.si/</span><br><span class="pronuncia-guia">(Se FÓS-si)</span></td>
+    <td><strong>La ricchezza</strong> <button class="audio-btn" onclick="playAudio('La ricchezza')">🔊</button></td>
+    <td>A riqueza<br><span class="ipa">/la rikˈket.tsa/</span><br><span class="pronuncia-guia">(La rik-KÉT-tsa)</span></td>
+  </tr>
+    <tr>
+    <td><strong>Magari!</strong> <button class="audio-btn" onclick="playAudio('Magari!')">🔊</button></td>
+    <td>Quem dera!<br><span class="ipa">/maˈɡa.ri/</span><br><span class="pronuncia-guia">(Ma-GÁ-ri)</span></td>
+    <td><strong>La povertà</strong> <button class="audio-btn" onclick="playAudio('La povertà')">🔊</button></td>
+    <td>A pobreza<br><span class="ipa">/la po.verˈta/</span><br><span class="pronuncia-guia">(La po-ver-TÁ)</span></td>
+  </tr>
+    <tr>
+    <td><strong>Il mondo</strong> <button class="audio-btn" onclick="playAudio('Il mondo')">🔊</button></td>
+    <td>O mundo<br><span class="ipa">/il ˈmon.do/</span><br><span class="pronuncia-guia">(Il MÔN-do)</span></td>
+    <td><strong>Cambiare</strong> <button class="audio-btn" onclick="playAudio('Cambiare')">🔊</button></td>
+    <td>Mudar<br><span class="ipa">/kamˈbja.re/</span><br><span class="pronuncia-guia">(Cam-BIÁ-re)</span></td>
+  </tr>
+</table>
+
+<!-- Gramática Essencial -->
+<h2>3. Gramática Essencial</h2>
+<div class="nota-gramatical">
+  <h4>💡 Il Periodo Ipotetico dell'Irrealtà (Tipo 2 e 3)</h4>
+  <p>Enquanto o Tipo 1 (aula 32) fala de hipóteses reais, os Tipos 2 e 3 exploram o mundo do "e se...?", ou seja, de situações improváveis ou impossíveis.</p>
+  
+  <h4>Tipo 2: Ipotesi Possibile o Improbabile (no presente o futuro)</h4>
+  <p>Usamos o Tipo 2 para falar de uma hipótese que é <strong>possível, mas improvável</strong>, ou <strong>totalmente irreal</strong> no presente ou futuro.</p>
+  <p><strong>Fórmula: Se + Congiuntivo Imperfetto, ... Condizionale Semplice</strong></p>
+   <table>
+    <tr><th>Exemplo + Áudio</th><th>Análise</th></tr>
+    <tr>
+        <td><strong>Se avessi</strong> più soldi, <strong>comprerei</strong> una casa al mare. <button class="audio-btn" onclick="playAudio('Se avessi più soldi, comprerei una casa al mare.')">🔊</button></td>
+        <td><strong>Condição (improvável):</strong> Se eu tivesse mais dinheiro (mas não tenho agora).<br><strong>Consequência:</strong> Eu compraria uma casa no mar.</td>
+    </tr>
+     <tr>
+        <td><strong>Se fossi</strong> in te, non <strong>accetterei</strong> quel lavoro. <button class="audio-btn" onclick="playAudio('Se fossi in te, non accetterei quel lavoro.')">🔊</button></td>
+        <td><strong>Condição (impossível):</strong> Se eu fosse você (mas não sou).<br><strong>Consequência:</strong> Eu não aceitaria aquele trabalho.</td>
+    </tr>
+  </table>
+
+  <h4>Tipo 3: Ipotesi Impossibile (no passado)</h4>
+  <p>Usamos o Tipo 3 para falar de uma hipótese no <strong>passado que não pode mais ser mudada</strong>. É o tempo dos arrependimentos e da especulação sobre o que poderia ter sido.</p>
+    <p><strong>Fórmula: Se + Congiuntivo Trapassato, ... Condizionale Composto</strong></p>
+    <table>
+        <tr><th>Exemplo + Áudio</th><th>Análise</th></tr>
+        <tr><td><strong>Se avessi studiato</strong> di più, <strong>avrei passato</strong> l'esame. <button class="audio-btn" onclick="playAudio('Se avessi studiato di più, avrei passato l\'esame.')">🔊</button></td>
+            <td><strong>Condição (irreal no passado):</strong> Se eu tivesse estudado mais (mas não estudei).<br><strong>Consequência (não realizada):</strong> Eu teria passado no exame.</td>
+        </tr>
+         <tr><td><strong>Se non avesse piovuto</strong>, <strong>saremmo andati</strong> al parco. <button class="audio-btn" onclick="playAudio('Se non avesse piovuto, saremmo andati al parco.')">🔊</button></td>
+            <td><strong>Condição (irreal no passado):</strong> Se não tivesse chovido (mas choveu).<br><strong>Consequência (não realizada):</strong> Nós teríamos ido ao parque.</td>
+        </tr>
+    </table>
+</div>
+
+<!-- Frases Essenciais -->
+<h2>4. Frases Essenciais para o Dia a Dia</h2>
+<table>
+    <tr><th>Italiano + Áudio</th><th>Pronúncia (IPA / Simplificada)</th><th>Tradução</th></tr>
+    <tr><td>1. Se vincessi alla lotteria, farei il giro del mondo. <button class="audio-btn" onclick="playAudio('Se vincessi alla lotteria, farei il giro del mondo.')">🔊</button></td><td><span class="ipa">/se vinˈtʃes.si ˈal.la lot.teˈri.a faˈrɛi il ˈdʒi.ro del ˈmon.do/</span><br><span class="pronuncia-guia">(Se vin-TCHÊS-si ÁL-la lot-te-RÍ-a, fa-RÉI il DJÍ-ro del MÔN-do)</span></td><td>Se eu ganhasse na loteria, daria a volta ao mundo.</td></tr>
+    <tr><td>2. Se potessi, cambierei il mio lavoro. <button class="audio-btn" onclick="playAudio('Se potessi, cambierei il mio lavoro.')">🔊</button></td><td><span class="ipa">/se poˈtes.si kam.bjeˈrɛi il ˈmi.o laˈvo.ro/</span><br><span class="pronuncia-guia">(Se po-TÉS-si, cam-bie-RÉI il MÍ-o la-VÔ-ro)</span></td><td>Se eu pudesse, mudaria meu trabalho.</td></tr>
+    <tr><td>3. Se fossi in te, gli parlerei. <button class="audio-btn" onclick="playAudio('Se fossi in te, gli parlerei.')">🔊</button></td><td><span class="ipa">/se ˈfos.si in te ʎi par.leˈrɛi/</span><br><span class="pronuncia-guia">(Se FÓS-si in té, lhi par-le-RÉI)</span></td><td>Se eu fosse você, falaria com ele.</td></tr>
+    <tr><td>4. Cosa faresti se avessi più tempo libero? <button class="audio-btn" onclick="playAudio('Cosa faresti se avessi più tempo libero?')">🔊</button></td><td><span class="ipa">/ˈkɔ.za faˈre.sti se aˈves.si ˈpju ˈtɛm.po ˈli.be.ro/</span><br><span class="pronuncia-guia">(CÓ-za fa-RÉS-ti se a-VÉS-si piú TÊM-po LÍ-be-ro?)</span></td><td>O que você faria se tivesse mais tempo livre?</td></tr>
+    <tr><td>5. Se non fossi così stanco, uscirei con voi. <button class="audio-btn" onclick="playAudio('Se non fossi così stanco, uscirei con voi.')">🔊</button></td><td><span class="ipa">/se non ˈfos.si koˈsi ˈstaŋ.ko uʃ.ʃiˈrɛi kon voi/</span><br><span class="pronuncia-guia">(Se non FÓS-si co-ZÍ STÁN-co, u-shi-RÉI con vói)</span></td><td>Se eu não estivesse tão cansado, sairia com vocês.</td></tr>
+    <tr><td>6. Se avessi saputo che venivi, avrei preparato una torta. <button class="audio-btn" onclick="playAudio('Se avessi saputo che venivi, avrei preparato una torta.')">🔊</button></td><td><span class="ipa">/se aˈves.si saˈpu.to ke veˈni.vi aˈvrɛi pre.paˈra.to ˈu.na ˈtor.ta/</span><br><span class="pronuncia-guia">(Se a-VÉS-si sa-PÚ-to ke ve-NÍ-vi, a-VRÉI pre-pa-RÁ-to Ú-na TÓR-ta)</span></td><td>Se eu soubesse que você vinha, teria preparado um bolo.</td></tr>
+    <tr><td>7. Se non avesse piovuto, saremmo andati in spiaggia. <button class="audio-btn" onclick="playAudio('Se non avesse piovuto, saremmo andati in spiaggia.')">🔊</button></td><td><span class="ipa">/se non aˈves.se pjoˈvu.to saˈrɛm.mo anˈda.ti in ˈspjad.dʒa/</span><br><span class="pronuncia-guia">(Se non a-VÉS-se pio-VÚ-to, sa-RÊM-mo an-DÁ-ti in SPIÁ-dja)</span></td><td>Se não tivesse chovido, teríamos ido à praia.</td></tr>
+    <tr><td>8. Se tu me lo avessi detto prima, ti avrei aiutato. <button class="audio-btn" onclick="playAudio('Se tu me lo avessi detto prima, ti avrei aiutato.')">🔊</button></td><td><span class="ipa">/se tu me lo aˈves.si ˈdet.to ˈpri.ma ti aˈvrɛi a.juˈta.to/</span><br><span class="pronuncia-guia">(Se tu me lo a-VÉS-si DÉT-to PRÍ-ma, ti a-VRÉI a-iu-TÁ-to)</span></td><td>Se você tivesse me dito antes, eu teria te ajudado.</td></tr>
+    <tr><td>9. Cosa avresti fatto se fossi stato al mio posto? <button class="audio-btn" onclick="playAudio('Cosa avresti fatto se fossi stato al mio posto?')">🔊</button></td><td><span class="ipa">/ˈkɔ.za aˈvrɛ.sti ˈfat.to se ˈfos.si ˈsta.to al ˈmi.o ˈpɔ.sto/</span><br><span class="pronuncia-guia">(CÓ-za a-VRÉS-ti FÁT-to se FÓS-si STÁ-to al MÍ-o PÓS-to?)</span></td><td>O que você teria feito se estivesse no meu lugar?</td></tr>
+    <tr><td>10. Se non avessimo perso il treno, a quest'ora saremmo già a casa. <button class="audio-btn" onclick="playAudio('Se non avessimo perso il treno, a quest\'ora saremmo già a casa.')">🔊</button></td><td><span class="ipa">/se non aˈves.si.mo ˈpɛr.so il ˈtrɛ.no a kweˈsto.ra saˈrɛm.mo ˈdʒa a ˈka.za/</span><br><span class="pronuncia-guia">(Se non a-VÉS-si-mo PÉR-so il TRÉ-no, a ques-TÔ-ra sa-RÊM-mo djá a KÁ-za)</span></td><td>Se não tivéssemos perdido o trem, a esta hora já estaríamos em casa.</td></tr>
+    <tr><td>11. Mi piacerebbe viaggiare di più, se avessi più ferie. <button class="audio-btn" onclick="playAudio('Mi piacerebbe viaggiare di più, se avessi più ferie.')">🔊</button></td><td><span class="ipa">/mi pja.tʃeˈrɛb.be vjadˈdʒa.re di ˈpju se aˈves.si ˈpju ˈfɛ.rje/</span><br><span class="pronuncia-guia">(Mi pia-tche-RÉB-be via-DJÁ-re di piú, se a-VÉS-si piú FÉ-rie)</span></td><td>Eu gostaria de viajar mais, se tivesse mais férias.</td></tr>
+    <tr><td>12. Se non fosse così costoso, comprerei quella macchina. <button class="audio-btn" onclick="playAudio('Se non fosse così costoso, comprerei quella macchina.')">🔊</button></td><td><span class="ipa">/se non ˈfos.se koˈsi koˈsto.zo kom.preˈrɛi ˈkwel.la ˈmak.ki.na/</span><br><span class="pronuncia-guia">(Se non FÓS-se co-ZÍ cos-TÔ-zo, com-pre-RÉI QUÉL-la MÁK-ki-na)</span></td><td>Se não fosse tão caro, eu compraria aquele carro.</td></tr>
+    <tr><td>13. Avrei voluto dirtelo, ma non ho avuto l'occasione. <button class="audio-btn" onclick="playAudio('Avrei voluto dirtelo, ma non ho avuto l\'occasione.')">🔊</button></td><td><span class="ipa">/aˈvrɛi voˈlu.to ˈdir.te.lo ma non ɔ aˈvu.to lok.kaˈzjo.ne/</span><br><span class="pronuncia-guia">(A-VRÉI vo-LÚ-to DÍR-te-lo, ma non ó a-VÚ-to lok-ka-ZIÔ-ne)</span></td><td>Eu teria querido te dizer, mas não tive a oportunidade.</td></tr>
+    <tr><td>14. Se fossi ricco, non lavorerei più. <button class="audio-btn" onclick="playAudio('Se fossi ricco, non lavorerei più.')">🔊</button></td><td><span class="ipa">/se ˈfos.si ˈrik.ko non la.vo.reˈrɛi ˈpju/</span><br><span class="pronuncia-guia">(Se FÓS-si RÍK-co, non la-vo-re-RÉI piú)</span></td><td>Se eu fosse rico, não trabalharia mais.</td></tr>
+    <tr><td>15. Saremmo venuti con voi, se ci aveste invitato. <button class="audio-btn" onclick="playAudio('Saremmo venuti con voi, se ci aveste invitato.')">🔊</button></td><td><span class="ipa">/saˈrɛm.mo veˈnu.ti kon voi se tʃi aˈve.ste in.viˈta.to/</span><br><span class="pronuncia-guia">(Sa-RÊM-mo ve-NÚ-ti con vói, se tchi a-VÉS-te in-vi-TÁ-to)</span></td><td>Nós teríamos vindo com vocês, se vocês tivessem nos convidado.</td></tr>
+    <tr><td>16. Ti avrei telefonato, ma avevo perso il tuo numero. <button class="audio-btn" onclick="playAudio('Ti avrei telefonato, ma avevo perso il tuo numero.')">🔊</button></td><td><span class="ipa">/ti aˈvrɛi te.le.foˈna.to ma aˈve.vo ˈpɛr.so il ˈtu.o ˈnu.me.ro/</span><br><span class="pronuncia-guia">(Ti a-VRÉI te-le-fo-NÁ-to, ma a-VÊ-vo PÉR-so il TÚ-o NÚ-me-ro)</span></td><td>Eu teria te telefonado, mas tinha perdido seu número.</td></tr>
+    <tr><td>17. Se parlassi meglio l'italiano, cercherei lavoro in Italia. <button class="audio-btn" onclick="playAudio('Se parlassi meglio l\'italiano, cercherei lavoro in Italia.')">🔊</button></td><td><span class="ipa">/se parˈlas.si ˈmɛʎ.ʎo li.taˈlja.no tʃer.keˈrɛi laˈvo.ro in iˈta.lja/</span><br><span class="pronuncia-guia">(Se par-LÁS-si MÉ-lho li-ta-LIÁ-no, tcher-ke-RÉI la-VÔ-ro in i-TÁ-lia)</span></td><td>Se eu falasse melhor italiano, procuraria trabalho na Itália.</td></tr>
+    <tr><td>18. Se non avessi avuto paura, avrei fatto paracadutismo. <button class="audio-btn" onclick="playAudio('Se non avessi avuto paura, avrei fatto paracadutismo.')">🔊</button></td><td><span class="ipa">/se non aˈves.si aˈvu.to paˈu.ra aˈvrɛi ˈfat.to pa.ra.ka.duˈti.zmo/</span><br><span class="pronuncia-guia">(Se non a-VÉS-si a-VÚ-to pa-Ú-ra, a-VRÉI FÁT-to pa-ra-ca-du-TÍZ-mo)</span></td><td>Se eu não tivesse tido medo, teria feito paraquedismo.</td></tr>
+    <tr><td>19. Avrebbero cambiato casa, se avessero potuto. <button class="audio-btn" onclick="playAudio('Avrebbero cambiato casa, se avessero potuto.')">🔊</button></td><td><span class="ipa">/aˈvrɛb.be.ro kamˈbja.to ˈka.za se aˈves.se.ro poˈtu.to/</span><br><span class="pronuncia-guia">(A-VRÉB-be-ro cam-BIÁ-to CÁ-za, se a-VÉS-se-ro po-TÚ-to)</span></td><td>Eles teriam mudado de casa, se tivessem podido.</td></tr>
+    <tr><td>20. Se fossi un animale, sarei un'aquila. <button class="audio-btn" onclick="playAudio('Se fossi un animale, sarei un\'aquila.')">🔊</button></td><td><span class="ipa">/se ˈfos.si un a.niˈma.le saˈrɛi uˈna.kwi.la/</span><br><span class="pronuncia-guia">(Se FÓS-si un a-ni-MÁ-le, sa-RÉI u-NÁ-qui-la)</span></td><td>Se eu fosse um animal, seria uma águia.</td></tr>
+    <tr><td>21. Non avrei fatto quell'errore, se ci avessi pensato meglio. <button class="audio-btn" onclick="playAudio('Non avrei fatto quell\'errore, se ci avessi pensato meglio.')">🔊</button></td><td><span class="ipa">/non aˈvrɛi ˈfat.to kwel.lerˈro.re se tʃi aˈves.si penˈsa.to ˈmɛʎ.ʎo/</span><br><span class="pronuncia-guia">(Non a-VRÉI FÁT-to quel-ler-RÔ-re, se tchi a-VÉS-si pen-SÁ-to MÉ-lho)</span></td><td>Eu não teria cometido aquele erro, se tivesse pensado melhor (nisso).</td></tr>
+    <tr><td>22. Se avessi più tempo, leggerei di più. <button class="audio-btn" onclick="playAudio('Se avessi più tempo, leggerei di più.')">🔊</button></td><td><span class="ipa">/se aˈves.si ˈpju ˈtɛm.po led.dʒeˈrɛi di ˈpju/</span><br><span class="pronuncia-guia">(Se a-VÉS-si piú TÊM-po, le-dje-RÉI di piú)</span></td><td>Se eu tivesse mais tempo, leria mais.</td></tr>
+    <tr><td>23. Non saremmo qui, se non ci avessi aiutato tu. <button class="audio-btn" onclick="playAudio('Non saremmo qui, se non ci avessi aiutato tu.')">🔊</button></td><td><span class="ipa">/non saˈrɛm.mo kwi se non tʃi aˈves.si a.juˈta.to ˈtu/</span><br><span class="pronuncia-guia">(Non sa-RÊM-mo cuí, se non tchi a-VÉS-si a-iu-TÁ-to tu)</span></td><td>Nós não estaríamos aqui, se você não tivesse nos ajudado.</td></tr>
+    <tr><td>24. Se poteste scegliere, dove abitereste? <button class="audio-btn" onclick="playAudio('Se poteste scegliere, dove abitereste?')">🔊</button></td><td><span class="ipa">/se poˈte.ste ˈʃeʎ.ʎe.re ˈdo.ve a.bi.teˈre.ste/</span><br><span class="pronuncia-guia">(Se po-TÉS-te SHÉ-lhe-re, DÔ-ve a-bi-te-RÉS-te?)</span></td><td>Se vocês pudessem escolher, onde morariam?</td></tr>
+    <tr><td>25. Se fossimo milionari, compreremmo una barca a vela. <button class="audio-btn" onclick="playAudio('Se fossimo milionari, compreremmo una barca a vela.')">🔊</button></td><td><span class="ipa">/se ˈfos.si.mo mi.ljoˈna.ri kom.preˈrɛm.mo ˈu.na ˈbar.ka a ˈve.la/</span><br><span class="pronuncia-guia">(Se FÓS-si-mo mi-lio-NÁ-ri, com-pre-RÊM-mo Ú-na BÁR-ca a VÊ-la)</span></td><td>Se fôssemos milionários, compraríamos um veleiro.</td></tr>
+    <tr><td>26. Se avessi un superpotere, vorrei essere invisibile. <button class="audio-btn" onclick="playAudio('Se avessi un superpotere, vorrei essere invisibile.')">🔊</button></td><td><span class="ipa">/se aˈves.si un su.per.poˈte.re vorˈrɛi ˈɛs.se.re in.viˈzi.bi.le/</span><br><span class="pronuncia-guia">(Se a-VÉS-si un su-per-po-TÊ-re, vor-RÉI ÉS-se-re in-vi-ZÍ-bi-le)</span></td><td>Se eu tivesse um superpoder, gostaria de ser invisível.</td></tr>
+    <tr><td>27. Non ti avrei riconosciuto, se non mi avessi salutato. <button class="audio-btn" onclick="playAudio('Non ti avrei riconosciuto, se non mi avessi salutato.')">🔊</button></td><td><span class="ipa">/non ti aˈvrɛi ri.ko.noʃˈʃu.to se nom mi aˈves.si sa.luˈta.to/</span><br><span class="pronuncia-guia">(Non ti a-VRÉI ri-co-no-SHÚ-to, se nom mi a-VÉS-si sa-lu-TÁ-to)</span></td><td>Eu não teria te reconhecido, se você não tivesse me cumprimentado.</td></tr>
+    <tr><td>28. Se studiassi di più, prenderesti voti migliori. <button class="audio-btn" onclick="playAudio('Se studiassi di più, prenderesti voti migliori.')">🔊</button></td><td><span class="ipa">/se stuˈdjas.si di ˈpju pren.deˈre.sti ˈvo.ti miʎˈʎo.ri/</span><br><span class="pronuncia-guia">(Se stu-DIÁS-si di piú, pren-de-RÉS-ti VÔ-ti mi-LHÔ-ri)</span></td><td>Se você estudasse mais, tiraria notas melhores.</td></tr>
+    <tr><td>29. L'incidente non sarebbe successo, se l'autista fosse andato più piano. <button class="audio-btn" onclick="playAudio('L\'incidente non sarebbe successo, se l\'autista fosse andato più piano.')">🔊</button></td><td><span class="ipa">/lin.tʃiˈdɛn.te non saˈrɛb.be sutˈtʃɛs.so se lauˈti.sta ˈfos.se anˈda.to ˈpju ˈpja.no/</span><br><span class="pronuncia-guia">(Lin-tchi-DÊN-te non sa-RÉB-be su-TCHÊS-so, se lau-TÍS-ta FÓS-se an-DÁ-to piú PIÁ-no)</span></td><td>O acidente não teria acontecido, se o motorista tivesse ido mais devagar.</td></tr>
+    <tr><td>30. Se lo sapessi, te lo direi. <button class="audio-btn" onclick="playAudio('Se lo sapessi, te lo direi.')">🔊</button></td><td><span class="ipa">/se lo saˈpes.si te lo diˈrɛi/</span><br><span class="pronuncia-guia">(Se lo sa-PÉS-si, te lo di-RÉI)</span></td><td>Se eu soubesse, eu te diria.</td></tr>
+    <tr><td>31. Se avessi letto le istruzioni, non avresti sbagliato. <button class="audio-btn" onclick="playAudio('Se avessi letto le istruzioni, non avresti sbagliato.')">🔊</button></td><td><span class="ipa">/se aˈves.si ˈlɛt.to le i.strutˈtsjo.ni non aˈvrɛ.sti zbaʎˈʎa.to/</span><br><span class="pronuncia-guia">(Se a-VÉS-si LÉT-to le is-tru-TSIÔ-ni, non a-VRÉS-ti zba-LHIÁ-to)</span></td><td>Se você tivesse lido as instruções, não teria errado.</td></tr>
+    <tr><td>32. Saremmo più felici se vivessimo in un mondo senza guerre. <button class="audio-btn" onclick="playAudio('Saremmo più felici se vivessimo in un mondo senza guerre.')">🔊</button></td><td><span class="ipa">/saˈrɛm.mo ˈpju feˈli.tʃi se viˈves.si.mo in um ˈmon.do ˈsɛn.tsa ˈɡwɛr.re/</span><br><span class="pronuncia-guia">(Sa-RÊM-mo piú fe-LÍ-tchi se vi-VÉS-si-mo in um MÔN-do SÊN-tsa GUÉR-re)</span></td><td>Seríamos mais felizes se vivêssemos em um mundo sem guerras.</td></tr>
+    <tr><td>33. Se fossi andata dal medico prima, ora staresti meglio. <button class="audio-btn" onclick="playAudio('Se fossi andata dal medico prima, ora staresti meglio.')">🔊</button></td><td><span class="ipa">/se ˈfos.si anˈda.ta dal ˈmɛ.di.ko ˈpri.ma ˈo.ra staˈre.sti ˈmɛʎ.ʎo/</span><br><span class="pronuncia-guia">(Se FÓS-si an-DÁ-ta dal MÉ-di-co PRÍ-ma, Ô-ra sta-RÉS-ti MÉ-lho)</span></td><td>Se você tivesse ido ao médico antes, agora estaria melhor.</td></tr>
+    <tr><td>34. Se avessimo saputo del tuo arrivo, saremmo venuti a prenderti. <button class="audio-btn" onclick="playAudio('Se avessimo saputo del tuo arrivo, saremmo venuti a prenderti.')">🔊</button></td><td><span class="ipa">/se aˈves.si.mo saˈpu.to del ˈtu.o arˈri.vo saˈrɛm.mo veˈnu.ti a ˈprɛn.der.ti/</span><br><span class="pronuncia-guia">(Se a-VÉS-si-mo sa-PÚ-to del TÚ-o ar-RÍ-vo, sa-RÊM-mo ve-NÚ-ti a PRÊN-der-ti)</span></td><td>Se tivéssemos sabido da sua chegada, teríamos ido te buscar.</td></tr>
+    <tr><td>35. Non avrei mai immaginato che sarebbe stato così difficile. <button class="audio-btn" onclick="playAudio('Non avrei mai immaginato che sarebbe stato così difficile.')">🔊</button></td><td><span class="ipa">/non aˈvrɛi ˈmai im.ma.dʒiˈna.to ke saˈrɛb.be ˈsta.to koˈsi difˈfi.tʃi.le/</span><br><span class="pronuncia-guia">(Non a-VRÉI mái im-ma-dji-NÁ-to ke sa-RÉB-be STÁ-to co-ZÍ dif-FÍ-tchi-le)</span></td><td>Eu nunca teria imaginado que seria tão difícil.</td></tr>
+    <tr><td>36. Se fossi nato in Italia, parleresti italiano perfettamente. <button class="audio-btn" onclick="playAudio('Se fossi nato in Italia, parleresti italiano perfettamente.')">🔊</button></td><td><span class="ipa">/se ˈfos.si ˈna.to in iˈta.lja par.leˈre.sti i.taˈlja.no per.fet.taˈmen.te/</span><br><span class="pronuncia-guia">(Se FÓS-si NÁ-to in i-TÁ-lia, par-le-RÉS-ti i-ta-LIÁ-no per-fet-ta-MÊN-te)</span></td><td>Se você tivesse nascido na Itália, falaria italiano perfeitamente.</td></tr>
+    <tr><td>37. Non l'avrei mai fatto, se avessi conosciuto le conseguenze. <button class="audio-btn" onclick="playAudio('Non l\'avrei mai fatto, se avessi conosciuto le conseguenze.')">🔊</button></td><td><span class="ipa">/non laˈvrɛi ˈmai ˈfat.to se aˈves.si ko.noʃˈʃu.to le kon.seˈɡwɛn.tse/</span><br><span class="pronuncia-guia">(Non la-VRÉI mái FÁT-to, se a-VÉS-si co-no-SHÚ-to le con-se-GUÊN-tse)</span></td><td>Eu nunca o teria feito, se soubesse as consequências.</td></tr>
+    <tr><td>38. Se avessero chiesto il mio parere, glielo avrei dato. <button class="audio-btn" onclick="playAudio('Se avessero chiesto il mio parere, glielo avrei dato.')">🔊</button></td><td><span class="ipa">/se aˈves.se.ro ˈkjɛ.sto il ˈmi.o paˈre.re ˈʎɛ.lo aˈvrɛi ˈda.to/</span><br><span class="pronuncia-guia">(Se a-VÉS-se-ro QUIÊS-to il MÍ-o pa-RÊ-re, LHÉ-lo a-VRÉI DÁ-to)</span></td><td>Se eles tivessem pedido minha opinião, eu a teria dado a eles.</td></tr>
+    <tr><td>39. Magari potessi tornare indietro nel tempo! <button class="audio-btn" onclick="playAudio('Magari potessi tornare indietro nel tempo!')">🔊</button></td><td><span class="ipa">/maˈɡa.ri poˈtes.si torˈna.re inˈdjɛ.tro nel ˈtɛm.po/</span><br><span class="pronuncia-guia">(Ma-GÁ-ri po-TÉS-si tor-NÁ-re in-DIÉ-tro nel TÊM-po!)</span></td><td>Quem dera eu pudesse voltar no tempo!</td></tr>
+    <tr><td>40. Se l'avessi saputo, non sarei venuta. <button class="audio-btn" onclick="playAudio('Se l\'avessi saputo, non sarei venuta.')">🔊</button></td><td><span class="ipa">/se laˈves.si saˈpu.to non saˈrɛi veˈnu.ta/</span><br><span class="pronuncia-guia">(Se la-VÉS-si sa-PÚ-to, non sa-RÉI ve-NÚ-ta)</span></td><td>Se eu soubesse, não teria vindo. (dito por uma mulher)</td></tr>
+</table>
+
+<!-- Texto para Análise -->
+<h2>5. Texto para Análise: Una Scelta di Vita</h2>
+<p><strong>Leitura em Italiano:</strong></p>
+<p>
+Ho sempre sognato di vivere in un piccolo paese. Se potessi scegliere oggi, lascerei subito la città. Se vivessi in campagna, avrei un piccolo orto e degli animali. La vita sarebbe più tranquilla e meno stressante. Purtroppo, il mio lavoro è qui in città. Certo, se avessi studiato agraria invece di economia all'università, forse oggi avrei un lavoro diverso e vivrei già in campagna. Se avessi fatto quella scelta tanti anni fa, probabilmente oggi sarei più felice. Ma, come si dice, "con i se e con i ma la storia non si fa". Adesso è così. Magari un giorno, quando andrò in pensione, comprerò una piccola casa in Toscana. Se avrò abbastanza soldi, lo farò sicuramente.
+</p>
+<p><strong>Pergunta:</strong> Qual é o principal arrependimento do narrador relacionado ao passado?</p>
+<ol type="A">
+  <li>Di non aver comprato una casa in campagna quando era più giovane.</li>
+  <li>Di aver studiato economia invece di agraria, una scelta che ha condizionato il suo lavoro e stile di vita.</li>
+  <li>Di non aver mai visitato la Toscana.</li>
+</ol>
+
+<!-- Exercícios -->
+<h2>6. Exercícios de Fixação 📝</h2>
+<div class="secao-exercicios">
+  <h4>Exercícios</h4>
+  <ol class="exercise-list">
+    <li>Complete a frase (Tipo 2): "Se io (essere) _________ ricco, (comprare) _________ una Ferrari."</li>
+    <li>Complete a frase (Tipo 3): "Se tu (studiare) _________ di più, (passare) _________ l'esame."</li>
+    <li>Escolha a forma correta: "Se non (pioveva / avesse piovuto), saremmo usciti."</li>
+    <li>Traduza para o italiano: "Se eu pudesse, eu te ajudaria."</li>
+    <li>Complete a frase (Tipo 2): "Cosa (voi - fare) _________ se (vincere) _________ alla lotteria?"</li>
+    <li>Complete a frase (Tipo 3): "Non (io - sbagliare) _________, se tu mi (aiutare) _________."</li>
+    <li>Traduza para o italiano: "Se eu fosse você, eu não faria isso."</li>
+    <li>Escolha a forma correta: "Saremmo arrivati in tempo, se (prendevamo / avessimo preso) il primo treno."</li>
+    <li>Complete a frase (Tipo 2): "Se (lui - avere) _________ più coraggio, (parlare) _________ con lei."</li>
+    <li>Traduza para o italiano: "Nós teríamos vindo se soubéssemos (disso)."</li>
+  </ol>
+</div>
+
+<!-- Pronúncia -->
+<h2>8. Pronúncia e Repetição 🔉</h2>
+<div class="nota-dica">
+  <h4>Dica de Pronúncia: As Consoantes Duplas no Congiuntivo Imperfetto</h4>
+  <p>Muitos verbos irregulares no Congiuntivo Imperfetto têm consoantes duplas. A pronúncia correta é crucial para não confundi-los com outras formas verbais.</p>
+  <p>Lembre-se de segurar o som da consoante dupla por um instante a mais. A ênfase correta é fundamental.</p>
+  <ul>
+    <li><strong>ESSERE:</strong> fo<strong>ss</strong>i, fo<strong>ss</strong>i, fo<strong>ss</strong>e, fo<strong>ss</strong>imo, fo<strong>ss</strong>e, fo<strong>ss</strong>ero. (som de "ss" forte) <button class="audio-btn" onclick="playAudio('fossi, fossi, fosse, fossimo, fosse, fossero')">🔊</button></li>
+    <li><strong>STARE:</strong> ste<strong>ss</strong>i, ste<strong>ss</strong>i, ste<strong>ss</strong>e, ste<strong>ss</strong>imo, ste<strong>ss</strong>e, ste<strong>ss</strong>ero. (som de "ss" forte) <button class="audio-btn" onclick="playAudio('stessi, stessi, stesse, stessimo, stesse, stessero')">🔊</button></li>
+    <li><strong>DARE:</strong> de<strong>ss</strong>i, de<strong>ss</strong>i, de<strong>ss</strong>e, de<strong>ss</strong>imo, de<strong>ss</strong>e, de<strong>ss</strong>ero. (som de "ss" forte) <button class="audio-btn" onclick="playAudio('dessi, dessi, desse, dessimo, desse, dessero')">🔊</button></li>
+  </ul>
+   <p>A pronúncia clara dessas formas é uma marca de um falante de nível avançado.</p>
+</div>
+
+<!-- Expressões culturais -->
+<h2>9. Expressões Culturais 🇮🇹</h2>
+<div class="bloco-cultural">
+  <h4>"Con i se e con i ma, la storia non si fa"</h4>
+  <p>Este é um provérbio italiano muito comum e sábio. Literalmente, significa "Com 'ses' e com 'mas', a história não se faz". É uma maneira de dizer que é inútil especular sobre o passado e pensar "e se eu tivesse feito isso?" ou "mas se as coisas fossem diferentes...". A história é feita de fatos concretos, não de hipóteses. A expressão é usada para cortar uma discussão sobre arrependimentos e para nos encorajar a focar no presente e no futuro, em vez de ficarmos presos a um passado que não podemos mudar. É o antídoto perfeito para o excesso de "periodi ipotetici dell'irrealtà"!</p>
+</div>
+
+<!-- Resumo -->
+<h2>10. Resumo da Aula 📑</h2>
+<ul>
+  <li>O <strong>Periodo Ipotetico dell'Irrealtà</strong> é usado para hipóteses improváveis ou impossíveis.</li>
+  <li><strong>Tipo 2 (hipótese no presente/futuro):</strong> Se + Congiuntivo Imperfetto, ... Condizionale Semplice.<br><em>(Se <strong>fossi</strong> ricco, <strong>comprerei</strong> una Ferrari.)</em></li>
+  <li><strong>Tipo 3 (hipótese no passado):</strong> Se + Congiuntivo Trapassato, ... Condizionale Composto.<br><em>(Se <strong>avessi studiato</strong>, <strong>avrei passato</strong> l'esame.)</em></li>
+  <li>Esta estrutura é fundamental para expressar arrependimentos, sonhos e dar conselhos sobre o passado.</li>
+</ul>
+
+<!-- Desafio -->
+<h2>11. Desafio da Aula 🚀</h2>
+<p>Pense em um sonho e em um arrependimento. Escreva 2 frases. Na primeira, use o Tipo 2 para descrever o que você faria se uma condição improvável se realizasse hoje. Na segunda, use o Tipo 3 para descrever o que teria acontecido de diferente se algo no passado tivesse sido de outra forma. Ex: <em>"Se oggi avessi un milione di euro, comprerei una casa in Toscana. Se avessi studiato musica da bambino, oggi sarei un pianista."</em>. <em>In bocca al lupo!</em></p>
+
+<!-- Gabarito -->
+<h2>12. Gabarito 📝</h2>
+<div class="gabarito-section">
+  <h4>Seção 5: Texto para Análise</h4>
+  <p>Resposta correta: <strong>B</strong> (Di aver studiato economia invece di agraria, una scelta che ha condizionato il suo lavoro e stile di vita.)</p>
+  <h4>Seção 6: Exercícios de Fixação</h4>
+  <ol>
+    <li>fossi, comprerei</li>
+    <li>avessi studiato, avresti passato</li>
+    <li>avesse piovuto</li>
+    <li>Se potessi, ti aiuterei.</li>
+    <li>fareste, vinceste</li>
+    <li>Non avrei sbagliato, se tu mi avessi aiutato.</li>
+    <li>Se fossi in te, non lo farei.</li>
+    <li>avessimo preso</li>
+    <li>avesse, parlerebbe</li>
+    <li>Saremmo venuti se lo avessimo saputo.</li>
+  </ol>
+</div>
+
+</body>
+</html>
